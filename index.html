@@ -105,7 +105,7 @@
 
     /* --- CABEÇALHO DO ARTIGO --- */
     header {
-      margin-bottom: 3.5rem;
+      margin-bottom: 3rem;
       padding-bottom: 2.5rem;
       border-bottom: 1px solid var(--border);
     }
@@ -175,6 +175,84 @@
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--accent);
+    }
+
+    /* --- ÍNDICE / ROTEIRO --- */
+    .toc-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 3.5rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .toc-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-item {
+      margin-bottom: 1.2rem;
+    }
+
+    .toc-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .toc-item-title {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 1rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .toc-item-title:hover {
+      color: var(--accent);
+    }
+
+    .toc-number {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-width: 18px;
+    }
+
+    .toc-sublist {
+      list-style: none;
+      padding-left: 1.7rem;
+      margin-top: 0.35rem;
+    }
+
+    .toc-subitem {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+      position: relative;
+    }
+
+    .toc-subitem::before {
+      content: "•";
+      position: absolute;
+      left: -0.9rem;
+      color: var(--text-light);
     }
 
     /* --- CONTEÚDO DO ARTIGO --- */
@@ -323,6 +401,7 @@
       .subtitle { font-size: 1.15rem; }
       .article-container { padding: 1.5rem 1.25rem 4rem; }
       .content { font-size: 1.08rem; }
+      .toc-container { padding: 1.5rem; }
     }
   </style>
 </head>
@@ -349,7 +428,7 @@
       <div class="meta-info">
         <span>Artigo Ministerial</span>
         <span>•</span>
-        <span>Tempo de leitura: 6 min</span>
+        <span>Guia & Roteiro de Alinhamento</span>
       </div>
 
       <div class="hero-quote">
@@ -358,8 +437,87 @@
       </div>
     </header>
 
+    <!-- ROETIRO / ÍNDICE MINISTERIAL -->
+    <nav class="toc-container" aria-label="Roteiro do Artigo">
+      <div class="toc-title">📋 Roteiro de Estudo & Alinhamento</div>
+      <ul class="toc-list">
+        <li class="toc-item">
+          <a href="#intro" class="toc-item-title">
+            <span class="toc-number">1.</span> O Som da Unidade
+          </a>
+          <ul class="toc-sublist">
+            <li class="toc-subitem">Harmonia entre músicos e sonoplastas</li>
+          </ul>
+        </li>
+        <li class="toc-item">
+          <a href="#excelencia-coracao" class="toc-item-title">
+            <span class="toc-number">2.</span> A Excelência Começa no Coração
+          </a>
+          <ul class="toc-sublist">
+            <li class="toc-subitem">O músico como ministro, não como artista</li>
+            <li class="toc-subitem">Humildade, disciplina e serviço</li>
+          </ul>
+        </li>
+        <li class="toc-item">
+          <a href="#dinamica" class="toc-item-title">
+            <span class="toc-number">3.</span> Dinâmica: O Poder do Menos
+          </a>
+          <ul class="toc-sublist">
+            <li class="toc-subitem">Como crescer e diminuir durante uma música</li>
+            <li class="toc-subitem">Construção de emoção e sensibilidade</li>
+          </ul>
+        </li>
+        <li class="toc-item">
+          <a href="#cada-instrumento" class="toc-item-title">
+            <span class="toc-number">4.</span> Cada Instrumento Tem Seu Espaço
+          </a>
+          <ul class="toc-sublist">
+            <li class="toc-subitem">Função da bateria, baixo, guitarra, teclado, violão e voz</li>
+            <li class="toc-subitem">Como evitar que um instrumento "brigue" com outro</li>
+          </ul>
+        </li>
+        <li class="toc-item">
+          <a href="#papel-sonoplasta" class="toc-item-title">
+            <span class="toc-number">5.</span> O Papel do Sonoplasta
+          </a>
+          <ul class="toc-sublist">
+            <li class="toc-subitem">A mesa de som também é um instrumento</li>
+            <li class="toc-subitem">Mixagem para a igreja, não para o palco</li>
+          </ul>
+        </li>
+        <li class="toc-item">
+          <a href="#comunicacao-ensaios" class="toc-item-title">
+            <span class="toc-number">6.</span> Comunicação Durante Ensaios
+          </a>
+          <ul class="toc-sublist">
+            <li class="toc-subitem">Como pedir alterações de forma respeitosa</li>
+            <li class="toc-subitem">Como receber correções sem defensiva</li>
+            <li class="toc-subitem">Como evitar conflitos desnecessários</li>
+          </ul>
+        </li>
+        <li class="toc-item">
+          <a href="#postura-culto" class="toc-item-title">
+            <span class="toc-number">7.</span> Postura Durante o Culto
+          </a>
+          <ul class="toc-sublist">
+            <li class="toc-subitem">Pontualidade e preparação</li>
+            <li class="toc-subitem">Reverência espiritual e organização do altar</li>
+          </ul>
+        </li>
+        <li class="toc-item">
+          <a href="#excelencia-glorifica" class="toc-item-title">
+            <span class="toc-number">8.</span> A Excelência que Glorifica a Deus
+          </a>
+          <ul class="toc-sublist">
+            <li class="toc-subitem">Excelência não é perfeccionismo</li>
+            <li class="toc-subitem">Oferecer a Deus o nosso melhor com humildade</li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
     <article class="content">
-      <h3>Introdução</h3>
+      <h3 id="intro">1. O Som da Unidade</h3>
       <p>
         Em um ministério de louvor, é comum surgirem frases como:
       </p>
@@ -374,11 +532,7 @@
       </div>
 
       <p>
-        Na maioria das vezes, essas observações são sinceras. Todo músico deseja ouvir seu instrumento para tocar com segurança.
-      </p>
-
-      <p>
-        Mas existe uma pergunta ainda mais importante:
+        Na maioria das vezes, essas observações são sinceras. Todo músico deseja ouvir seu instrumento para tocar com segurança. Mas existe uma pergunta ainda mais importante:
       </p>
 
       <div class="highlight-box">
@@ -387,130 +541,89 @@
       </div>
 
       <p>
-        Nosso objetivo nunca será fazer com que um instrumento apareça mais que outro. Nosso objetivo é fazer com que a música comunique a mensagem do Evangelho da forma mais clara e emocionante possível.
+        Nosso objetivo nunca será fazer com que um instrumento apareça mais que outro. Nosso objetivo é fazer com que a música comunique a mensagem do Evangelho da forma mais clara e emocionante possível. Quando entendemos isso, deixamos de tocar como indivíduos e passamos a tocar como um corpo.
       </p>
 
+      <h2 id="excelencia-coracao"><span class="section-number">2.</span> A Excelência Começa no Coração</h2>
       <p>
-        Quando entendemos isso, deixamos de tocar como indivíduos e passamos a tocar como um corpo.
+        Um grande músico não é apenas aquele que domina técnicas avançadas ou possui os melhores equipamentos, mas aquele que compreende o seu chamado. <strong>Somos ministros, não artistas de palco.</strong>
+      </p>
+      <p>
+        O ministério de louvor é sustentado por três pilares inegociáveis: <strong>humildade, disciplina e serviço</strong>. Quem serve a música deixa de pensar em si; quem serve a Deus deixa de pensar em aparecer. Quando o coração está alinhado ao propósito, a técnica se torna uma ferramenta de bênção, e não de vaidade.
       </p>
 
-      <h2><span class="section-number">1.</span> A banda é uma equipe, não uma competição</h2>
+      <h2 id="dinamica"><span class="section-number">3.</span> Dinâmica: O Poder do Menos</h2>
       <p>
-        Imagine um time de futebol. Não faria sentido se todos quisessem ser atacantes. Também não faria sentido se todos corressem atrás da bola ao mesmo tempo. Cada jogador possui uma função específica.
+        Nem sempre o seu instrumento precisa aparecer com força máxima. Na verdade, muitas vezes a maior expressão musical está em saber diminuir ou até mesmo silenciar. <strong>Uma boa música possui dinâmica e respiração.</strong>
       </p>
       <p>
-        Na música acontece exatamente a mesma coisa. Cada instrumento ocupa um espaço diferente. Cada músico possui uma responsabilidade diferente.
-      </p>
-      <p>
-        Quando cada um tenta ocupar o espaço do outro, a música perde definição. Quando cada um cumpre sua função, tudo faz sentido. <strong>A excelência nasce da cooperação.</strong>
-      </p>
-
-      <h2><span class="section-number">2.</span> Cada instrumento possui um propósito</h2>
-      <p>
-        Nenhum desses instrumentos foi criado para competir; todos foram criados para se completar:
+        O silêncio cria expectativa, valoriza o próximo acorde e destaca as frases da voz. Saber como crescer e diminuir durante uma canção é o que constrói a verdadeira emoção espiritual e musical da igreja:
       </p>
       <ul>
-        <li><strong>A bateria:</strong> conduz o tempo.</li>
-        <li><strong>O baixo:</strong> une ritmo e harmonia.</li>
-        <li><strong>O teclado:</strong> cria ambientes, texturas e preenchimento.</li>
-        <li><strong>O violão:</strong> sustenta os acordes.</li>
-        <li><strong>A guitarra:</strong> adiciona frases, expressão e destaque em momentos específicos.</li>
-        <li><strong>As vozes:</strong> carregam a mensagem principal.</li>
+        <li>Existe momento para apoiar com discrição.</li>
+        <li>Existe momento para preencher texturas.</li>
+        <li>Existe momento para silenciar completamente.</li>
+        <li>Existe momento para crescer com toda a banda.</li>
       </ul>
-      <p>
-        Quando um instrumento tenta ocupar constantemente o espaço dos demais, a música perde equilíbrio.
-      </p>
 
-      <h2><span class="section-number">3.</span> Se tudo aumenta, nada aumenta</h2>
+      <h2 id="cada-instrumento"><span class="section-number">4.</span> Cada Instrumento Tem Seu Espaço</h2>
       <p>
-        Esse é um dos princípios mais importantes da mixagem. Imagine a seguinte situação: o guitarrista pede mais volume. Logo depois, o tecladista também. Depois o baixista. Depois o vocalista.
-      </p>
-      <p>
-        No final da música, todos estão muito altos. <strong>O resultado?</strong> Ninguém consegue perceber claramente nenhum instrumento. Tudo vira uma única massa sonora.
-      </p>
-      <p>
-        Isso acontece porque nosso ouvido percebe diferenças de volume. O destaque só existe porque existe contraste. É exatamente como uma conversa: se todos falarem ao mesmo tempo e na mesma intensidade, ninguém entenderá nada.
-      </p>
-
-      <h2><span class="section-number">4.</span> O destaque deve acompanhar a música</h2>
-      <p>
-        Nem sempre o seu instrumento precisa aparecer. Na verdade, muitas vezes ele não deve aparecer. Uma boa música possui dinâmica:
+        A banda é uma equipe, nunca uma competição. Assim como em um time cada jogador possui uma função específica, no altar cada instrumento ocupa uma região de frequência e responsabilidade única:
       </p>
       <ul>
-        <li>Existe momento para apoiar.</li>
-        <li>Existe momento para preencher.</li>
-        <li>Existe momento para silenciar.</li>
-        <li>Existe momento para crescer.</li>
+        <li><strong>A bateria:</strong> conduz o tempo, a pulsação e a energia da música.</li>
+        <li><strong>O baixo:</strong> é a ponte que une o ritmo à harmonia.</li>
+        <li><strong>O teclado:</strong> cria ambientes, texturas, pads e preenchimento harmônico.</li>
+        <li><strong>O violão:</strong> sustenta a base dos acordes e a cadência rítmica.</li>
+        <li><strong>A guitarra:</strong> adiciona frases melódicas, expressão, ambiência e destaque nos momentos certos.</li>
+        <li><strong>As vozes:</strong> carregam a mensagem principal do Evangelho e guiam a congregação.</li>
       </ul>
       <p>
-        Por exemplo:
-      </p>
-      <ul>
-        <li>Durante um solo, a guitarra naturalmente ganha destaque.</li>
-        <li>Em uma introdução ao piano, o teclado conduz.</li>
-        <li>Durante um momento de oração, talvez apenas um <em>pad</em> permaneça.</li>
-        <li>Em um refrão, toda a banda cresce.</li>
-      </ul>
-      <p>
-        Perceba que o protagonista muda conforme a necessidade da música. <strong>Jamais conforme o ego do músico.</strong>
+        Para evitar que um instrumento "brigue" com o outro, cada músico precisa respeitar o espaço sonoro do irmão. Quando cada um cumpre sua função sem invadir o espaço alheio, tudo faz sentido e ganha clareza.
       </p>
 
-      <h2><span class="section-number">5.</span> O silêncio também faz parte da música</h2>
+      <h2 id="papel-sonoplasta"><span class="section-number">5.</span> O Papel do Sonoplasta</h2>
       <p>
-        Muitos músicos acreditam que precisam tocar durante toda a canção. Mas os melhores músicos sabem exatamente quando não tocar.
-      </p>
-      <p>
-        O silêncio cria expectativa. Valoriza o próximo acorde. Destaca uma frase da voz. Produz emoção. Na música, tocar menos muitas vezes produz um resultado muito maior.
-      </p>
-
-      <h2><span class="section-number">6.</span> O papel do sonoplasta</h2>
-      <p>
-        Existe uma frase muito conhecida entre engenheiros de áudio:
+        Existe uma frase fundamental entre engenheiros de áudio ministerial:
       </p>
       <blockquote>
         "O operador de som é o último músico da banda."
       </blockquote>
       <p>
-        Ele não segura um instrumento. Mas ele conduz aquilo que a igreja irá ouvir. Seu trabalho não é agradar um músico específico. Seu trabalho é construir uma mistura equilibrada.
+        A mesa de som é um instrumento vivo. O técnico não está ali apenas para ligar cabos ou agradar um músico isoladamente no palco; ele conduz aquilo que a igreja irá ouvir. Seu trabalho é construir uma mistura equilibrada e limpa.
       </p>
       <p>
-        Às vezes isso significa diminuir um instrumento. Às vezes significa equalizar melhor. Às vezes significa não alterar absolutamente nada. O sonoplasta trabalha para a congregação, não para um músico isoladamente.
+        <strong>A prioridade é o ouvido da igreja:</strong> a mixagem é feita para quem está na congregação adorando, não para o ego de quem está no palco. Nem todo problema de volume é resolvido aumentando faders; muitas vezes, uma equalização limpa resolve muito mais.
       </p>
 
-      <h2><span class="section-number">7.</span> Ouvir não significa aumentar</h2>
+      <h2 id="comunicacao-ensaios"><span class="section-number">6.</span> Comunicação Durante Ensaios</h2>
       <p>
-        Nem sempre um instrumento desaparece porque está baixo. Muitas vezes ele está ocupando a mesma faixa de frequência de outro instrumento.
+        A qualidade de um ministério não se mede apenas pelo que acontece no domingo, mas pelo modo como a equipe se trata durante os ensaios de meio de semana.
       </p>
+      <ul>
+        <li><strong>Como pedir alterações:</strong> Fale com respeito, mansidão e clareza. Evite ordens bruscas ou críticas destrutivas.</li>
+        <li><strong>Como receber correções:</strong> Escute com o coração aberto e sem defensiva. A correção visa o crescimento do corpo, não o ataque pessoal.</li>
+        <li><strong>Como evitar conflitos:</strong> Lembre-se de que todos estão no mesmo time e servindo ao mesmo Deus. O diálogo fraterno sempre supera a vaidade.</li>
+      </ul>
+
+      <h2 id="postura-culto"><span class="section-number">7.</span> Postura Durante o Culto</h2>
       <p>
-        É aí que entra a equalização. Uma pequena correção de frequências pode fazer um instrumento aparecer muito mais do que simplesmente aumentar seu volume. Por isso dizemos:
+        Estar no altar é um privilégio espiritual que exige responsabilidade prática. A nossa postura antes e durante o culto fala tão alto quanto as notas que tocamos:
+      </p>
+      <ul>
+        <li><strong>Pontualidade:</strong> Chegar no horário combinado para a passagem de som demonstra amor pelo próximo e respeito ao culto.</li>
+        <li><strong>Preparação:</strong> Estudar as músicas, acordes e timbres em casa antes do ensaio geral.</li>
+        <li><strong>Reverência:</strong> Ter consciência de que o altar não é um bastidor, mas um lugar de adoração e temor a Deus.</li>
+        <li><strong>Organização:</strong> Cuidar dos cabos, instrumentos, partituras e limpeza do espaço ao redor.</li>
+      </ul>
+
+      <h2 id="excelencia-glorifica"><span class="section-number">8.</span> A Excelência que Glorifica a Deus</h2>
+      <p>
+        No ministério de louvor existe o grande perigo de confundir performance com adoração. Nosso objetivo não é impressionar pessoas, mostrar técnica ou provar que nosso instrumento soa melhor.
       </p>
       <div class="highlight-box">
-        <strong>Nem todo problema de volume é resolvido com volume.</strong>
+        <strong>Excelência não é perfeccionismo:</strong> é oferecer a Deus o melhor que podemos, com as ferramentas que temos, revestidos de humildade e amor.
       </div>
-
-      <h2><span class="section-number">8.</span> O ouvido da igreja é a prioridade</h2>
-      <p>
-        No palco existe retorno. Na mesa existe referência. Mas quem realmente importa é quem está sentado na congregação.
-      </p>
-      <p>
-        O sucesso de uma mixagem não é medido pelo quanto o músico ouviu a si mesmo. É medido pelo quanto a igreja conseguiu entender a música sem esforço. Quando a congregação canta com facilidade, normalmente a banda e a mesa fizeram um excelente trabalho.
-      </p>
-
-      <h2><span class="section-number">9.</span> A humildade produz excelência</h2>
-      <p>
-        Um grande músico não é aquele que toca mais notas — é aquele que sabe exatamente quando tocar. Um grande sonoplasta não é aquele que faz muitos ajustes — é aquele que faz apenas os ajustes necessários.
-      </p>
-      <p>
-        Excelência e humildade caminham juntas. Quem serve a música deixa de pensar em si. <strong>Quem serve a Deus deixa de pensar em aparecer.</strong>
-      </p>
-
-      <h2><span class="section-number">10.</span> O verdadeiro protagonista</h2>
-      <p>
-        No ministério de louvor existe um grande perigo: confundir performance com adoração.
-      </p>
-      <p>
-        Nosso objetivo não é impressionar pessoas. Não é mostrar técnica. Não é provar que nosso instrumento soa melhor. Nosso objetivo é conduzir pessoas à presença de Deus.
-      </p>
       <p>
         Se, ao final do culto, as pessoas comentarem apenas sobre o solo da guitarra, o timbre da bateria ou a potência do sistema de som, talvez tenhamos perdido o foco. Mas se saírem lembrando da mensagem cantada, da presença de Deus e da Palavra ministrada, então cumprimos nossa missão.
       </p>
@@ -522,13 +635,10 @@
 
       <h3>Conclusão</h3>
       <p>
-        Quando músicos e sonoplastas entendem que trabalham para o mesmo propósito, deixam de existir disputas por volume, espaço ou protagonismo.
+        Quando músicos e sonoplastas entendem esse roteiro de unidade, deixam de existir disputas por volume, espaço ou protagonismo.
       </p>
       <p>
         A banda passa a respirar junta. A dinâmica aparece naturalmente. Cada instrumento encontra seu momento. Cada silêncio ganha significado. E a igreja deixa de ouvir instrumentos separados para ouvir uma única expressão de adoração.
-      </p>
-      <p>
-        A melhor mixagem não é a que faz um instrumento se destacar. É aquela em que todos cumprem sua função e ninguém percebe o esforço necessário para que isso aconteça.
       </p>
       <p>
         <strong>Essa é a verdadeira excelência. Porque, quando todos servem uns aos outros, toda a glória pertence a Deus.</strong>
@@ -536,7 +646,7 @@
     </article>
 
     <footer>
-      <p>O Som da Unidade • Ministério de Louvor & Sonoplastia</p>
+      <p>O Som da Unidade • Guia de Alinhamento Ministerial</p>
     </footer>
   </main>
 
