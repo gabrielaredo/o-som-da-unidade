@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O Som da Unidade | Como músicos e sonoplastas podem servir juntos através da harmonia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* --- VARIÁVEIS DE COR E TEMA --- */
+    :root {
+      --bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --text-light: #6b7280;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --border: #e5e7eb;
+      --card-bg: #f8fafc;
+      --quote-border: #3b82f6;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-light: #64748b;
+      --accent: #60a5fa;
+      --accent-light: #1e293b;
+      --border: #1e293b;
+      --card-bg: #1e293b;
+      --quote-border: #3b82f6;
+    }
+
+    /* --- RESET E ESTILOS GERAIS --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.8;
+      font-size: 18px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- BARRA DE PROGRESSO DO TOPO --- */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--accent);
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.1s ease;
+    }
+
+    /* --- NAVEGAÇÃO / BOTÃO DE TEMA --- */
+    .top-nav {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 0;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--text-muted);
+      color: var(--text-main);
+    }
+
+    /* --- CONTAINER PRINCIPAL --- */
+    .article-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 6rem;
+    }
+
+    /* --- CABEÇALHO DO ARTIGO --- */
+    header {
+      margin-bottom: 3.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Inter', sans-serif;
+      font-size: 2.75rem;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      font-family: 'Lora', serif;
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .meta-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    .meta-info strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* --- VERSÍCULO EM DESTAQUE NO TOPO --- */
+    .hero-quote {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 1.5rem 1.75rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 2rem;
+      font-family: 'Lora', serif;
+      font-style: italic;
+      color: var(--text-main);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .hero-quote .ref {
+      display: block;
+      margin-top: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* --- CONTEÚDO DO ARTIGO --- */
+    .content {
+      font-family: 'Lora', serif;
+      font-size: 1.15rem;
+      line-height: 1.95;
+      color: var(--text-main);
+    }
+
+    .content p {
+      margin-bottom: 1.75rem;
+    }
+
+    .content strong {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Títulos dentro do texto */
+    .content h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 3.5rem 0 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .content h2 .section-number {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .content h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 2.5rem 0 1rem;
+    }
+
+    /* Diálogos / Frases dos músicos */
+    .dialogue-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+    }
+
+    .dialogue-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .dialogue-box li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .dialogue-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .dialogue-box li::before {
+      content: "“";
+      position: absolute;
+      left: 0;
+      top: -2px;
+      font-size: 1.5rem;
+      color: var(--accent);
+      font-family: 'Lora', serif;
+      font-weight: 700;
+    }
+
+    /* Listas com bullets (ex: instrumentos, momentos da música) */
+    .content ul {
+      margin: 1.5rem 0 2rem 1.5rem;
+    }
+
+    .content li {
+      margin-bottom: 0.75rem;
+      padding-left: 0.5rem;
+    }
+
+    /* Citações com destaque visual */
+    .content blockquote {
+      border-left: 4px solid var(--quote-border);
+      padding: 0.75rem 0 0.75rem 1.5rem;
+      margin: 2.5rem 0;
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 1.2rem;
+      background: var(--card-bg);
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Caixas de destaque conceitual */
+    .highlight-box {
+      background: var(--accent-light);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin: 2.5rem 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      border-left: 4px solid var(--accent);
+    }
+
+    .highlight-box strong {
+      color: var(--accent);
+    }
+
+    /* Separador visual elegante */
+    .divider {
+      text-align: center;
+      margin: 3.5rem 0;
+      color: var(--border);
+      font-size: 1.5rem;
+      letter-spacing: 0.5em;
+    }
+
+    /* Rodapé do Artigo */
+    footer {
+      margin-top: 5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-light);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* --- AJUSTES PARA CELULAR --- */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      h1 { font-size: 2.15rem; }
+      .subtitle { font-size: 1.15rem; }
+      .article-container { padding: 1.5rem 1.25rem 4rem; }
+      .content { font-size: 1.08rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Progresso -->
+  <div id="progress-bar"></div>
+
+  <!-- Botão para Alternar Tema Claro/Escuro -->
+  <nav class="top-nav">
+    <button class="theme-toggle" id="theme-btn" aria-label="Alternar Tema">
+      <span id="theme-icon">◐</span>
+      <span id="theme-text">Modo Escuro</span>
+    </button>
+  </nav>
+
+  <!-- Corpo do Artigo -->
+  <main class="article-container">
+    <header>
+      <span class="category-tag">Ministério de Louvor & Sonoplastia</span>
+      <h1>O Som da Unidade</h1>
+      <p class="subtitle">Como músicos e sonoplastas podem servir juntos através da harmonia</p>
+      
+      <div class="meta-info">
+        <span>Artigo Ministerial</span>
+        <span>•</span>
+        <span>Tempo de leitura: 6 min</span>
+      </div>
+
+      <div class="hero-quote">
+        "Tudo, porém, seja feito com decência e ordem."
+        <span class="ref">1 Coríntios 14:40</span>
+      </div>
+    </header>
+
+    <article class="content">
+      <h3>Introdução</h3>
+      <p>
+        Em um ministério de louvor, é comum surgirem frases como:
+      </p>
+
+      <div class="dialogue-box">
+        <ul>
+          <li>Aumenta minha guitarra.</li>
+          <li>Não estou ouvindo o teclado.</li>
+          <li>O baixo sumiu.</li>
+          <li>A bateria está muito baixa.</li>
+        </ul>
+      </div>
+
+      <p>
+        Na maioria das vezes, essas observações são sinceras. Todo músico deseja ouvir seu instrumento para tocar com segurança.
+      </p>
+
+      <p>
+        Mas existe uma pergunta ainda mais importante:
+      </p>
+
+      <div class="highlight-box">
+        <strong>O que a igreja está ouvindo?</strong><br>
+        Essa deve ser a prioridade de todos nós.
+      </div>
+
+      <p>
+        Nosso objetivo nunca será fazer com que um instrumento apareça mais que outro. Nosso objetivo é fazer com que a música comunique a mensagem do Evangelho da forma mais clara e emocionante possível.
+      </p>
+
+      <p>
+        Quando entendemos isso, deixamos de tocar como indivíduos e passamos a tocar como um corpo.
+      </p>
+
+      <h2><span class="section-number">1.</span> A banda é uma equipe, não uma competição</h2>
+      <p>
+        Imagine um time de futebol. Não faria sentido se todos quisessem ser atacantes. Também não faria sentido se todos corressem atrás da bola ao mesmo tempo. Cada jogador possui uma função específica.
+      </p>
+      <p>
+        Na música acontece exatamente a mesma coisa. Cada instrumento ocupa um espaço diferente. Cada músico possui uma responsabilidade diferente.
+      </p>
+      <p>
+        Quando cada um tenta ocupar o espaço do outro, a música perde definição. Quando cada um cumpre sua função, tudo faz sentido. <strong>A excelência nasce da cooperação.</strong>
+      </p>
+
+      <h2><span class="section-number">2.</span> Cada instrumento possui um propósito</h2>
+      <p>
+        Nenhum desses instrumentos foi criado para competir; todos foram criados para se completar:
+      </p>
+      <ul>
+        <li><strong>A bateria:</strong> conduz o tempo.</li>
+        <li><strong>O baixo:</strong> une ritmo e harmonia.</li>
+        <li><strong>O teclado:</strong> cria ambientes, texturas e preenchimento.</li>
+        <li><strong>O violão:</strong> sustenta os acordes.</li>
+        <li><strong>A guitarra:</strong> adiciona frases, expressão e destaque em momentos específicos.</li>
+        <li><strong>As vozes:</strong> carregam a mensagem principal.</li>
+      </ul>
+      <p>
+        Quando um instrumento tenta ocupar constantemente o espaço dos demais, a música perde equilíbrio.
+      </p>
+
+      <h2><span class="section-number">3.</span> Se tudo aumenta, nada aumenta</h2>
+      <p>
+        Esse é um dos princípios mais importantes da mixagem. Imagine a seguinte situação: o guitarrista pede mais volume. Logo depois, o tecladista também. Depois o baixista. Depois o vocalista.
+      </p>
+      <p>
+        No final da música, todos estão muito altos. <strong>O resultado?</strong> Ninguém consegue perceber claramente nenhum instrumento. Tudo vira uma única massa sonora.
+      </p>
+      <p>
+        Isso acontece porque nosso ouvido percebe diferenças de volume. O destaque só existe porque existe contraste. É exatamente como uma conversa: se todos falarem ao mesmo tempo e na mesma intensidade, ninguém entenderá nada.
+      </p>
+
+      <h2><span class="section-number">4.</span> O destaque deve acompanhar a música</h2>
+      <p>
+        Nem sempre o seu instrumento precisa aparecer. Na verdade, muitas vezes ele não deve aparecer. Uma boa música possui dinâmica:
+      </p>
+      <ul>
+        <li>Existe momento para apoiar.</li>
+        <li>Existe momento para preencher.</li>
+        <li>Existe momento para silenciar.</li>
+        <li>Existe momento para crescer.</li>
+      </ul>
+      <p>
+        Por exemplo:
+      </p>
+      <ul>
+        <li>Durante um solo, a guitarra naturalmente ganha destaque.</li>
+        <li>Em uma introdução ao piano, o teclado conduz.</li>
+        <li>Durante um momento de oração, talvez apenas um <em>pad</em> permaneça.</li>
+        <li>Em um refrão, toda a banda cresce.</li>
+      </ul>
+      <p>
+        Perceba que o protagonista muda conforme a necessidade da música. <strong>Jamais conforme o ego do músico.</strong>
+      </p>
+
+      <h2><span class="section-number">5.</span> O silêncio também faz parte da música</h2>
+      <p>
+        Muitos músicos acreditam que precisam tocar durante toda a canção. Mas os melhores músicos sabem exatamente quando não tocar.
+      </p>
+      <p>
+        O silêncio cria expectativa. Valoriza o próximo acorde. Destaca uma frase da voz. Produz emoção. Na música, tocar menos muitas vezes produz um resultado muito maior.
+      </p>
+
+      <h2><span class="section-number">6.</span> O papel do sonoplasta</h2>
+      <p>
+        Existe uma frase muito conhecida entre engenheiros de áudio:
+      </p>
+      <blockquote>
+        "O operador de som é o último músico da banda."
+      </blockquote>
+      <p>
+        Ele não segura um instrumento. Mas ele conduz aquilo que a igreja irá ouvir. Seu trabalho não é agradar um músico específico. Seu trabalho é construir uma mistura equilibrada.
+      </p>
+      <p>
+        Às vezes isso significa diminuir um instrumento. Às vezes significa equalizar melhor. Às vezes significa não alterar absolutamente nada. O sonoplasta trabalha para a congregação, não para um músico isoladamente.
+      </p>
+
+      <h2><span class="section-number">7.</span> Ouvir não significa aumentar</h2>
+      <p>
+        Nem sempre um instrumento desaparece porque está baixo. Muitas vezes ele está ocupando a mesma faixa de frequência de outro instrumento.
+      </p>
+      <p>
+        É aí que entra a equalização. Uma pequena correção de frequências pode fazer um instrumento aparecer muito mais do que simplesmente aumentar seu volume. Por isso dizemos:
+      </p>
+      <div class="highlight-box">
+        <strong>Nem todo problema de volume é resolvido com volume.</strong>
+      </div>
+
+      <h2><span class="section-number">8.</span> O ouvido da igreja é a prioridade</h2>
+      <p>
+        No palco existe retorno. Na mesa existe referência. Mas quem realmente importa é quem está sentado na congregação.
+      </p>
+      <p>
+        O sucesso de uma mixagem não é medido pelo quanto o músico ouviu a si mesmo. É medido pelo quanto a igreja conseguiu entender a música sem esforço. Quando a congregação canta com facilidade, normalmente a banda e a mesa fizeram um excelente trabalho.
+      </p>
+
+      <h2><span class="section-number">9.</span> A humildade produz excelência</h2>
+      <p>
+        Um grande músico não é aquele que toca mais notas — é aquele que sabe exatamente quando tocar. Um grande sonoplasta não é aquele que faz muitos ajustes — é aquele que faz apenas os ajustes necessários.
+      </p>
+      <p>
+        Excelência e humildade caminham juntas. Quem serve a música deixa de pensar em si. <strong>Quem serve a Deus deixa de pensar em aparecer.</strong>
+      </p>
+
+      <h2><span class="section-number">10.</span> O verdadeiro protagonista</h2>
+      <p>
+        No ministério de louvor existe um grande perigo: confundir performance com adoração.
+      </p>
+      <p>
+        Nosso objetivo não é impressionar pessoas. Não é mostrar técnica. Não é provar que nosso instrumento soa melhor. Nosso objetivo é conduzir pessoas à presença de Deus.
+      </p>
+      <p>
+        Se, ao final do culto, as pessoas comentarem apenas sobre o solo da guitarra, o timbre da bateria ou a potência do sistema de som, talvez tenhamos perdido o foco. Mas se saírem lembrando da mensagem cantada, da presença de Deus e da Palavra ministrada, então cumprimos nossa missão.
+      </p>
+      <p>
+        <strong>Cristo deve ser o centro. A música apenas aponta para Ele.</strong>
+      </p>
+
+      <div class="divider">• • •</div>
+
+      <h3>Conclusão</h3>
+      <p>
+        Quando músicos e sonoplastas entendem que trabalham para o mesmo propósito, deixam de existir disputas por volume, espaço ou protagonismo.
+      </p>
+      <p>
+        A banda passa a respirar junta. A dinâmica aparece naturalmente. Cada instrumento encontra seu momento. Cada silêncio ganha significado. E a igreja deixa de ouvir instrumentos separados para ouvir uma única expressão de adoração.
+      </p>
+      <p>
+        A melhor mixagem não é a que faz um instrumento se destacar. É aquela em que todos cumprem sua função e ninguém percebe o esforço necessário para que isso aconteça.
+      </p>
+      <p>
+        <strong>Essa é a verdadeira excelência. Porque, quando todos servem uns aos outros, toda a glória pertence a Deus.</strong>
+      </p>
+    </article>
+
+    <footer>
+      <p>O Som da Unidade • Ministério de Louvor & Sonoplastia</p>
+    </footer>
+  </main>
+
+  <!-- Script para Progresso de Leitura e Modo Escuro -->
+  <script>
+    // Barra de progresso ao rolar a página
+    window.onscroll = function() {
+      let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      let scrolled = (winScroll / height) * 100;
+      document.getElementById("progress-bar").style.width = scrolled + "%";
+    };
+
+    // Controle do Tema Claro / Escuro
+    const btn = document.getElementById("theme-btn");
+    const themeText = document.getElementById("theme-text");
+    const html = document.documentElement;
+
+    function updateThemeUI(theme) {
+      if (theme === "dark") {
+        themeText.textContent = "Modo Claro";
+      } else {
+        themeText.textContent = "Modo Escuro";
+      }
+    }
+
+    // Verifica preferência do sistema
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      html.setAttribute("data-theme", "dark");
+      updateThemeUI("dark");
+    }
+
+    btn.addEventListener("click", () => {
+      let currentTheme = html.getAttribute("data-theme");
+      let newTheme = currentTheme === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", newTheme);
+      updateThemeUI(newTheme);
+    });
+  </script>
+</body>
+</html>
